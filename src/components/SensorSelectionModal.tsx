@@ -76,7 +76,6 @@ export function SensorSelectionModal({
       let location = sensor.location;
       if (!location && sensor.deviceLabel) {
         // Try to extract location from deviceLabel (e.g., "C3_pod10_TO_A" -> "San Diego")
-        // This is a simple mapping - adjust based on your actual data
         const label = sensor.deviceLabel.toLowerCase();
         if (label.includes("san diego") || label.includes("sd")) {
           location = "San Diego";
@@ -214,19 +213,11 @@ export function SensorSelectionModal({
   // Handle confirm
   const handleConfirm = () => {
     onConfirm(selectedSensors);
-    // Optionally reset state on confirm
-    // setSelectedSensorIds(new Set())
-    // setLocationFilter("All Locations")
-    // setSearchQuery("")
   };
 
   // Handle cancel
   const handleCancel = () => {
     onOpenChange(false);
-    // Optionally reset state on cancel
-    // setSelectedSensorIds(new Set())
-    // setLocationFilter("All Locations")
-    // setSearchQuery("")
   };
 
   // Generate consistent color for a string value
@@ -263,10 +254,11 @@ export function SensorSelectionModal({
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col">
           <DialogHeader>
-            <DialogTitle>Select Sensors</DialogTitle>
+            <DialogTitle className="text-2xl sm:text-3xl">
+              Select Sensors
+            </DialogTitle>
             <DialogDescription>
-              Choose sensors to add to your dashboard. Filter by location or
-              search by sensor ID.
+              Choose sensors to add to your dashboard.
             </DialogDescription>
           </DialogHeader>
 

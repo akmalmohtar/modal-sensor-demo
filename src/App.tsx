@@ -1,23 +1,30 @@
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { SensorSelectionModal, Sensor } from "@/components/SensorSelectionModal"
-import sampleSensors from "./data/sample-sensors.json"
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  SensorSelectionModal,
+  Sensor,
+} from "@/components/SensorSelectionModal";
+import sampleSensors from "./data/sample-sensors.json";
+import seLogo from "../se-logo.png";
 
 function App() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [selectedSensors, setSelectedSensors] = useState<Sensor[]>([])
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedSensors, setSelectedSensors] = useState<Sensor[]>([]);
 
   const handleConfirm = (sensors: Sensor[]) => {
-    setSelectedSensors(sensors)
-    setIsOpen(false)
-    console.log("Selected sensors:", sensors)
-  }
+    setSelectedSensors(sensors);
+    setIsOpen(false);
+    console.log("Selected sensors:", sensors);
+  };
 
   return (
     <div className="min-h-screen bg-background p-8">
       <div className="max-w-4xl mx-auto space-y-8">
         <div className="space-y-2">
-          <h1 className="text-3xl font-bold">Sensor Selection Modal Demo</h1>
+          <div className="flex items-center gap-4">
+            <img src={seLogo} alt="SE Logo" className="h-12 w-auto" />
+            <h1 className="text-3xl font-bold">Sensor Selection Modal: Demo</h1>
+          </div>
           <p className="text-muted-foreground">
             Click the button below to open the sensor selection modal.
           </p>
@@ -55,7 +62,7 @@ function App() {
         />
       </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
