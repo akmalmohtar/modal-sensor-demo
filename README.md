@@ -55,19 +55,14 @@ The component accepts sensor data with the following structure:
 
 ```typescript
 interface Sensor {
-  sensorId: string
-  deviceType?: string
-  deviceId?: string
-  deviceLabel?: string
-  ipAddress?: string
-  sensorLabel?: string
-  sensorType?: string
-  sensorUnit?: string
-  location?: string // Will be extracted from deviceLabel if not provided
-  status?: "active" | "inactive" | "warning"
-  temperature?: number
-  humidity?: number
-  lastUpdated?: string
+  sensorId: string;
+  deviceType?: string;
+  deviceId?: string;
+  deviceLabel?: string;
+  ipAddress?: string;
+  sensorLabel?: string;
+  sensorType?: string;
+  sensorUnit?: string;
 }
 ```
 
